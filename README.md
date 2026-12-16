@@ -32,22 +32,39 @@ It combines three bodies of guidance:
 
 ## Quickstart
 
+Install from the organization marketplace, which carries every release after
+0.3.0:
+
 **Claude Code**
 
 ```sh
-claude plugin marketplace add sciencejiho/reliable-python
-claude plugin install reliable-python@jihohan-marketplace
+claude plugin marketplace add reliable-coding-agents/marketplace
+claude plugin install reliable-python@reliable-coding-agents
 ```
 
 **Codex**
 
 ```sh
-codex plugin marketplace add sciencejiho/reliable-python
-codex plugin add reliable-python@jihohan-marketplace
+codex plugin marketplace add reliable-coding-agents/marketplace
+codex plugin add reliable-python@reliable-coding-agents
 ```
 
 Start a new session after installing, then review and trust the plugin's command
 hooks when prompted. In Codex, inspect them with `/hooks`.
+
+### Migrating from this repository
+
+If you installed `reliable-python@jihohan-marketplace` from this repository,
+that copy is frozen at 0.3.0. Remove it before installing the organization
+build, so the two copies do not run their hooks twice:
+
+```sh
+claude plugin uninstall reliable-python@jihohan-marketplace
+claude plugin marketplace remove jihohan-marketplace
+```
+
+In Codex, remove `reliable-python@jihohan-marketplace` from `/plugins` and the
+`jihohan-marketplace` entry from `~/.codex/config.toml`, then install as above.
 
 ## What it looks like
 
